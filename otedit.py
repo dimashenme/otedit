@@ -36,12 +36,10 @@ class OTConstants:
     GAIN          = 0x2B  
     QUANT         = 0x2D  
     
-    # Sample-based markers
     TRIM_START    = 0x2E  
     TRIM_END      = 0x32  
     LOOP_POINT    = 0x36  
 
-    # Slices (Corrected per Kai Drange source)
     SLICE_START   = 0x3A 
     SLICE_SIZE    = 12   
     ACTIVE_SLICES = 0x33A # uint32_t right before checksum
@@ -51,7 +49,7 @@ class OTConstants:
     CHECKSUM_END   = 830 
     CHECKSUM_STORE = 830
 
-    # Technical Header Sequences (from otwriter.cpp)
+    # Binary blobs
     HEADER_BYTES  = b'\x46\x4F\x52\x4D\x00\x00\x00\x00\x44\x50\x53\x31\x53\x4D\x50\x41'
     UNKNOWN_BYTES = b'\x00\x00\x00\x00\x00\x02\x00'
 
@@ -81,10 +79,10 @@ class OTFile:
             with open(self.path, "rb") as f:
                 self.data = bytearray(f.read(OTConstants.SIZE))
         else:
-            # Apply Header (FORM...DPS1SMPA)
+            # Set the header
             self.data[0:16] = OTConstants.HEADER_BYTES
             
-            # Apply padding (offset 16-22)
+            # Set the mysterious 7 bytes
             self.data[16:23] = OTConstants.UNKNOWN_BYTES
             
             # Set default metadata
@@ -99,7 +97,6 @@ class OTFile:
             self.set_active_slices(0)
 
     def _update_checksum(self):
-        """Calculates 16-bit additive sum of bytes [16...829]."""
         c_sum = sum(
             self.data[
                 OTConstants.CHECKSUM_START:
@@ -532,7 +529,7 @@ class OTEditorApp:
         ).pack(side=tk.LEFT)
 
     def clear_slice_ui(self):
-        """Wipes children from slice subframe to force macOS refresh."""
+        """Wipes children from slice subframe to force refresh."""
         for child in self.slice_frame.winfo_children():
             child.destroy()
         self.slice_tree = None
