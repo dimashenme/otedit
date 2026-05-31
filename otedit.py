@@ -311,7 +311,7 @@ class CurvatureDialog(simpledialog.Dialog):
 class OTEditorApp:
     def __init__(self, root, start_dir):
         self.root = root
-        self.root.title("Octatrack .ot Manager")
+        self.root.title("Octatrack .ot editor")
         self.root.geometry("1024x780")
         
         self.current_dir = start_dir
