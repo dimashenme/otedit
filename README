@@ -3,8 +3,8 @@ Octatrack .ot editor
 
 This scirpt manages Octatrack .ot sample settings files, helping you
 to mass edit such settings as gain, tempo, bpm, timestretching and
-looping settings. I have also included a function to create sample
-chains and seampless loops.
+looping settings. It can also create sample chains and seampless
+loops.
 
 Prerequisites
 ------------
@@ -21,12 +21,12 @@ Multiple selection possible using shift-click and command(ctrl)-click.
 
 Blue files are valid .wavs that don't have a corresponding .ot file
 along. Pressing "save" on a blue file creates an .ot
-file with filled in values.
+file with values you fill in on the rigth.
 
 Red files are those that don't fit the Octatrack’s requirements (44.1
 kHz, 16 or 24-bit).  For such files the 16-bit and 24-bit conversion
 buttons will re-encode them, keeping the original in the .orig
-subfolder and filename to avoid overwriting files.
+subfolder and changing filename if needed, to avoid overwriting files.
 
 Editing
 -------
@@ -34,7 +34,8 @@ Editing
 Whenever you change a value, an asterisk appears next to the field to
 show that it has been modified. Hitting Escape reverts to original
 value. When multiple files are selected, the script shows common
-values or stays blank where they differ.
+values or makes fields blank if they differ across different selected
+files.
 
 Changing the BPM automatically recalculates Trim and Loop length
 displays (shown in bars). Slices are shown with start, loop point and
@@ -51,11 +52,17 @@ the files and create an .ot file with slice markers pointing to each
 file.
 
 
-Creating Seamless Loops
+Seamless Loops
 -----------------------
 
 The "Make Seamless Loop" function makes a seamless loop, given a 1.5
-iterations of the target loop length. In the dialog you can specify
-the curvature of the sigmoid function used for crossfades. The outcome
-is saved as new files with a .seamless suffix before the .wav
-extension., stripping .loop suffix if it exists.
+iterations of a loop. What this function essentially does: if we name
+input's three chunks (half the loop length each) A, B, C, then one
+takes B C B C and crossfades a copy of A across the first C, then
+takes C B (the C with crossfaded A). The assumption here is that the
+beginning of B and the end of C sound similar enough.
+
+In the dialog you can specify the curvature of the sigmoid function
+used for crossfades. The outcome is saved as new files with a
+.seamless suffix before the .wav extension, stripping .loop suffix if
+it exists.
