@@ -66,3 +66,9 @@ In the dialog you can specify the curvature of the sigmoid function
 used for crossfades. The outcome is saved as new files with a
 .seamless suffix before the .wav extension, stripping .loop suffix if
 it exists.
+
+Acknowledgement
+---------------
+
+Many thanks for Kai Drange for the Octachainer code which enabled me
+to read and write .ot format without too much fuss.
